@@ -1,0 +1,59 @@
+.footer {
+  background-color: var(--card);
+  border-top: 1px solid var(--border);
+  padding: 4rem 0 0;
+  color: var(--muted-foreground);
+}
+
+.container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 3rem;
+  padding-bottom: 3rem;
+}
+
+.col {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 800;
+  font-size: 1.5rem;
+  color: var(--foreground);
+  font-family: 'Outfit', sans-serif;
+}
+
+.icon {
+  color: var(--primary);
+}
+
+.col h4 {
+  font-family: 'Outfit', sans-serif;
+  color: var(--foreground);
+  margin-bottom: 0.5rem;
+}
+
+.col a {
+  transition: color 0.2s;
+}
+
+.col a:hover {
+  color: var(--primary);
+}
+
+.socials {
+  display: flex;
+  gap: 1rem;
+}
+
+.copyright {
+  text-align: center;
+  padding: 1.5rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.9rem;
+}

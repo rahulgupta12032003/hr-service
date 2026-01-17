@@ -1,0 +1,132 @@
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  padding: 1rem 0;
+  transition: all 0.3s ease;
+  background: transparent;
+}
+
+.scrolled {
+  background: rgba(var(--background), 0.8); /* Need to convert hex variable to do this properly or use color-mix, but easiest is to rely on simple background for now */
+  /* Since CSS variables are in hex, standard "rgba(var(--bg), 0.8)" won't work directly unless we define RGB values. */
+  /* Fallback to simple variable usage with a background color that matches the theme and explicit backdrop filter */
+  background-color: var(--background);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  padding: 0.8rem 0;
+}
+
+/* Glassmorphism support if supported */
+@supports (backdrop-filter: blur(10px)) {
+  .scrolled {
+    background-color: color-mix(in srgb, var(--background) 80%, transparent);
+    backdrop-filter: blur(12px);
+  }
+}
+
+.navContainer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 800;
+  font-size: 1.5rem;
+  color: var(--primary);
+  font-family: 'Outfit', sans-serif;
+}
+
+.logoIcon {
+  color: var(--secondary);
+}
+
+.desktopMenu {
+  display: none;
+  align-items: center;
+  gap: 2rem;
+}
+
+.navLink {
+  font-weight: 500;
+  color: var(--foreground);
+  transition: color 0.2s;
+}
+
+.navLink:hover {
+  color: var(--primary);
+}
+
+.ctaButton {
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+  padding: 0.6rem 1.2rem;
+  border-radius: 2rem;
+  font-weight: 600;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.ctaButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+}
+
+.mobileControls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.menuButton {
+  background: none;
+  border: none;
+  color: var(--foreground);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mobileMenu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  background-color: var(--background);
+  border-bottom: 1px solid var(--border);
+  padding: 1rem 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+.mobileMenu a {
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.mobileCta {
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+  padding: 0.8rem 2rem;
+  border-radius: 2rem;
+}
+
+@media (min-width: 768px) {
+  .desktopMenu {
+    display: flex;
+  }
+  .mobileControls {
+    display: none;
+  }
+  .menuButton {
+    display: none;
+  }
+}
